@@ -6,6 +6,10 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+echo "[devcontainer] Installing C toolchain (CGO sqlite3 for the server build)"
+sudo apt-get update
+sudo apt-get install -y --no-install-recommends build-essential ca-certificates curl git
+
 echo "[devcontainer] Installing Meshery UI dependencies"
 npm ci --prefix ui
 
